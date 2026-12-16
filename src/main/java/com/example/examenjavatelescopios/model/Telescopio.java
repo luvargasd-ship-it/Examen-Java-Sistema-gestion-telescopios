@@ -12,11 +12,11 @@ public abstract class Telescopio {
     private boolean incluyePrisma;
     private boolean incluyeTripode;
     private boolean incluyeLentes;
-    private EstadoTelescopio estado;
+    private String estado;
     private Marca marca;
     protected String tipo;
 
-    public Telescopio(String codigo, String nombreProducto, String modeloTipo, double aberturaMm, double longitudFocalMm, String ocular, double precioBase, boolean incluyePrisma, boolean incluyeTripode, boolean incluyeLentes, EstadoTelescopio estado, Marca marca) {
+    public Telescopio(String codigo, String nombreProducto, String modeloTipo, double aberturaMm, double longitudFocalMm, String ocular, double precioBase, boolean incluyePrisma, boolean incluyeTripode, boolean incluyeLentes, String estado, Marca marca) {
         if (codigo == null || !codigo.matches("TEL-\\d{4}")) {
             throw new IllegalArgumentException("El código debe tener formato TEL-0000!.");
         }
@@ -83,7 +83,7 @@ public abstract class Telescopio {
         return incluyeLentes;
     }
 
-    public EstadoTelescopio getEstado() {
+    public String getEstado() {
         return estado;
     }
 
@@ -151,7 +151,17 @@ public abstract class Telescopio {
         this.incluyeLentes = incluyeLentes;
     }
 
-    public void setEstado(EstadoTelescopio estado) {
+    public final void setEstado(String estado) {
+        if (estado == null || estado.isBlank()) {
+        this.estado = EstadoTelescopio.DISPONIBLE;
+        return;
+    }
+        if (!EstadoTelescopio.esValido(estado)){
+            throw new IllegalArgumentException("Estado no válido");
+        }
         this.estado = estado;
+    }
+    public void avanzarEstado() {
+        this.estado = EstadoTelescopio.obtenerSiguiente(this.estado);
     }
 }
