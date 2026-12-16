@@ -1,6 +1,6 @@
 package com.example.examenjavatelescopios.model;
 
-public abstract class Telescopio {
+public abstract class Telescopio implements EquipoOptico {
 
     private final String codigo;
     private String nombreProducto;
