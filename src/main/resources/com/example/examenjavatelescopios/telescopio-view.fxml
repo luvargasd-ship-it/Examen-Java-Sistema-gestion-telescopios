@@ -132,16 +132,22 @@
          </font>
       </Label>
 
-      <Label fx:id="lblTotalCantidad" layoutX="298.0" layoutY="59.0" prefHeight="26.0" prefWidth="310.0" text="Total telescopios: 0" textFill="WHITE">
+      <Label fx:id="lblTotalCantidad" layoutX="298.0" layoutY="59.0" prefHeight="26.0" prefWidth="215.0" text="Total telescopios: 0" textFill="WHITE">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
       </Label>
-      <Label fx:id="lblValorTotal" layoutX="630.0" layoutY="59.0" prefHeight="26.0" prefWidth="420.0" text="Valor total inventario: $0" textFill="#38bdf8">
+      <Label fx:id="lblValorTotal" layoutX="520.0" layoutY="59.0" prefHeight="26.0" prefWidth="345.0" text="Valor total inventario: $0" textFill="#38bdf8">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
       </Label>
+      <Label layoutX="880.0" layoutY="59.0" prefHeight="26.0" prefWidth="55.0" text="Buscar:" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtBuscar" layoutX="940.0" layoutY="59.0" prefHeight="26.0" prefWidth="332.0" promptText="Filtrar por código, nombre, marca, tipo o estado..." />
 
       <TableView fx:id="tblTelescopios" layoutX="298.0" layoutY="98.0" prefHeight="570.0" prefWidth="974.0">
          <columns>

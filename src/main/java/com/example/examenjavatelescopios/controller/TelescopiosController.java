@@ -5,11 +5,14 @@ import com.example.examenjavatelescopios.repository.TelescopioRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.List;
+import java.util.Optional;
 
 public class TelescopiosController {
 
@@ -34,6 +37,7 @@ public class TelescopiosController {
 
     @FXML private Label lblTotalCantidad;
     @FXML private Label lblValorTotal;
+    @FXML private TextField txtBuscar;
 
     @FXML private TableView<Telescopio> tblTelescopios;
     @FXML private TableColumn<Telescopio, String> colCodigo;
@@ -47,10 +51,12 @@ public class TelescopiosController {
 
     private final TelescopioRepository repository = new TelescopioRepository();
     private final ObservableList<Telescopio> listaObservable = FXCollections.observableArrayList();
+    private FilteredList<Telescopio> listaFiltrada;
 
     @FXML
     public void initialize() {
         configurarTabla();
+        configurarFiltro();
         cargarCombos();
         cargarDatos();
 
@@ -84,8 +90,34 @@ public class TelescopiosController {
 
         colPrecioFinal.setCellValueFactory(celda ->
                 new SimpleStringProperty(String.format("$%.0f", celda.getValue().calcularPrecioFinal())));
+    }
 
-        tblTelescopios.setItems(listaObservable);
+    private void configurarFiltro() {
+        listaFiltrada = new FilteredList<>(listaObservable, t -> true);
+
+        txtBuscar.textProperty().addListener((obs, anterior, nuevoTexto) -> {
+            String filtro = (nuevoTexto == null) ? "" : nuevoTexto.trim().toLowerCase();
+
+            listaFiltrada.setPredicate(t -> {
+                if (filtro.isEmpty()) {
+                    return true;
+                }
+                String tipo = (t instanceof TelescopioAficionado) ? "aficionado" : "profesional";
+                String marca = (t.getMarca() != null && t.getMarca().getNombre() != null)
+                        ? t.getMarca().getNombre().toLowerCase() : "";
+
+                return (t.getCodigo() != null && t.getCodigo().toLowerCase().contains(filtro))
+                        || (t.getNombreProducto() != null && t.getNombreProducto().toLowerCase().contains(filtro))
+                        || (t.getModeloTipo() != null && t.getModeloTipo().toLowerCase().contains(filtro))
+                        || marca.contains(filtro)
+                        || tipo.contains(filtro)
+                        || (t.getEstado() != null && t.getEstado().toLowerCase().contains(filtro));
+            });
+        });
+
+        SortedList<Telescopio> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tblTelescopios.comparatorProperty());
+        tblTelescopios.setItems(listaOrdenada);
     }
 
     private void cargarCombos() {
@@ -222,6 +254,17 @@ public class TelescopiosController {
             return;
         }
 
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Seguro que deseas eliminar el telescopio "
+                + seleccionado.getCodigo() + " (" + seleccionado.getNombreProducto() + ")?");
+
+        Optional<ButtonType> resultado = confirmacion.showAndWait();
+        if (resultado.isEmpty() || resultado.get() != ButtonType.OK) {
+            return;
+        }
+
         try {
             repository.eliminar(seleccionado.getCodigo());
             cargarDatos();
@@ -236,6 +279,7 @@ public class TelescopiosController {
     public void onLimpiar() {
         txtCodigo.clear();
         txtCodigo.setDisable(false);
+        cmbTipo.setDisable(false);
         txtNombre.clear();
         txtModelo.clear();
         txtAbertura.clear();
@@ -249,12 +293,14 @@ public class TelescopiosController {
         txtPeso.clear();
         chkSeguimiento.setSelected(false);
         txtCapacidadCarga.clear();
+        actualizarCamposSegunTipo();
         tblTelescopios.getSelectionModel().clearSelection();
     }
 
     private void mostrarEnFormulario(Telescopio item) {
         txtCodigo.setText(item.getCodigo());
         txtCodigo.setDisable(true);
+        cmbTipo.setDisable(true);
         txtNombre.setText(item.getNombreProducto());
         txtModelo.setText(item.getModeloTipo());
         cmbMarca.setValue(item.getMarca());
