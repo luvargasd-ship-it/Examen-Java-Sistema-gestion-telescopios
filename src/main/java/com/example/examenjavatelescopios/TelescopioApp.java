@@ -10,9 +10,9 @@ import java.io.IOException;
 public class TelescopioApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(TelescopioApp.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(TelescopioApp.class.getResource("telescopio-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 520, 480);
+        stage.setTitle("Sistema de Gestión de Telescopios Astronómicos");
         stage.setScene(scene);
         stage.show();
     }

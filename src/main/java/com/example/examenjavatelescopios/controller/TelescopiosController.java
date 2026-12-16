@@ -88,9 +88,10 @@ public class TelescopiosController {
         cmbMarca.setItems(FXCollections.observableArrayList(repository.listarMarcas()));
 
         cmbEstado.setItems(FXCollections.observableArrayList(
-                "DISPONIBLE",
-                "MANTENCION",
-                "BAJA"
+                EstadoTelescopio.DISPONIBLE,
+                EstadoTelescopio.RESERVADO,
+                EstadoTelescopio.EN_REVISION,
+                EstadoTelescopio.RETIRADO
         ));
         cmbEstado.getSelectionModel().selectFirst();
 

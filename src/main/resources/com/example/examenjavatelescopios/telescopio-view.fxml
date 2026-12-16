@@ -13,7 +13,7 @@
 
 <AnchorPane prefHeight="769.0" prefWidth="1281.0" style="-fx-background-color: #1e293b;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.examenjavatelescopios.controller.TelescopiosController">
    <children>
-      <TextField fx:id="txtCodigo" layoutX="13.0" layoutY="113.0" prefHeight="26.0" prefWidth="246.0" promptText="ej: TEL-001" />
+      <TextField fx:id="txtCodigo" layoutX="13.0" layoutY="113.0" prefHeight="26.0" prefWidth="246.0" promptText="ej: TEL-0001" />
       <TextField fx:id="txtNombre" layoutX="13.0" layoutY="172.0" prefHeight="26.0" prefWidth="246.0" promptText="Nombre del producto" />
       <TextField fx:id="txtModelo" layoutX="13.0" layoutY="224.0" prefHeight="26.0" prefWidth="246.0" promptText="Modelo/Tipo óptico" />
       <ComboBox fx:id="cmbMarca" layoutX="13.0" layoutY="279.0" prefHeight="26.0" prefWidth="246.0" promptText="Marca" />
