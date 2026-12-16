@@ -5,7 +5,7 @@ public class TelescopioProfesional extends Telescopio implements EquipoOptico{
     private boolean sistemaSeguimiento;
     private double capacidadCargaKg;
 
-    public TelescopioProfesional(String codigo, String nombreProducto, String modeloTipo, double aberturaMm, double longitudFocalMm, String ocular, double precioBase, boolean incluyePrisma, boolean incluyeTripode, boolean incluyeLentes, EstadoTelescopio estado, Marca marca, boolean sistemaSeguimiento, double capacidadCargaKg) {
+    public TelescopioProfesional(String codigo, String nombreProducto, String modeloTipo, double aberturaMm, double longitudFocalMm, String ocular, double precioBase, boolean incluyePrisma, boolean incluyeTripode, boolean incluyeLentes, String estado, Marca marca, boolean sistemaSeguimiento, double capacidadCargaKg) {
         super(codigo, nombreProducto, modeloTipo, aberturaMm, longitudFocalMm, ocular, precioBase, incluyePrisma, incluyeTripode, incluyeLentes, estado.toString(), marca);
         this.sistemaSeguimiento = sistemaSeguimiento;
         setCapacidadCargaKg (capacidadCargaKg);

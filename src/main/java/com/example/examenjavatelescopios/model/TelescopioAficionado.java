@@ -5,7 +5,7 @@ public class TelescopioAficionado extends Telescopio implements EquipoOptico{
     private int cantidadOculares;
     private double pesoKg;
 
-    public TelescopioAficionado(String codigo, String nombreProducto, String modeloTipo, double aberturaMm, double longitudFocalMm, String ocular, double precioBase, boolean incluyePrisma, boolean incluyeTripode, boolean incluyeLentes, EstadoTelescopio estado, Marca marca, int cantidadOculares, double pesoKg) {
+    public TelescopioAficionado(String codigo, String nombreProducto, String modeloTipo, double aberturaMm, double longitudFocalMm, String ocular, double precioBase, boolean incluyePrisma, boolean incluyeTripode, boolean incluyeLentes, String estado, Marca marca, int cantidadOculares, double pesoKg) {
         super(codigo, nombreProducto, modeloTipo, aberturaMm, longitudFocalMm, ocular, precioBase, incluyePrisma, incluyeTripode, incluyeLentes, estado.toString(), marca);
         setCantidadOculares (cantidadOculares);
         setPesoKg (pesoKg);
