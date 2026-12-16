@@ -145,12 +145,13 @@
 
       <TableView fx:id="tblTelescopios" layoutX="298.0" layoutY="98.0" prefHeight="570.0" prefWidth="974.0">
          <columns>
-            <TableColumn fx:id="colCodigo" prefWidth="95.0" text="Código" />
-            <TableColumn fx:id="colNombre" prefWidth="175.0" text="Nombre" />
-            <TableColumn fx:id="colModelo" prefWidth="155.0" text="Modelo" />
-            <TableColumn fx:id="colMarca" prefWidth="125.0" text="Marca" />
-            <TableColumn fx:id="colTipo" prefWidth="135.0" text="Tipo" />
-            <TableColumn fx:id="colEstado" prefWidth="135.0" text="Estado" />
+            <TableColumn fx:id="colCodigo" prefWidth="85.0" text="Código" />
+            <TableColumn fx:id="colNombre" prefWidth="155.0" text="Nombre" />
+            <TableColumn fx:id="colModelo" prefWidth="135.0" text="Modelo" />
+            <TableColumn fx:id="colMarca" prefWidth="115.0" text="Marca" />
+            <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
+            <TableColumn fx:id="colEstado" prefWidth="115.0" text="Estado" />
+            <TableColumn fx:id="colRelacionFocal" prefWidth="105.0" text="Rel. Focal" />
             <TableColumn fx:id="colPrecioFinal" prefWidth="152.0" text="Precio Final" />
          </columns>
       </TableView>

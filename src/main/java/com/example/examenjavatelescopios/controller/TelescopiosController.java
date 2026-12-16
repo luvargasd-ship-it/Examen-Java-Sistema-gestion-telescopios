@@ -42,6 +42,7 @@ public class TelescopiosController {
     @FXML private TableColumn<Telescopio, String> colMarca;
     @FXML private TableColumn<Telescopio, String> colTipo;
     @FXML private TableColumn<Telescopio, String> colEstado;
+    @FXML private TableColumn<Telescopio, String> colRelacionFocal;
     @FXML private TableColumn<Telescopio, String> colPrecioFinal;
 
     private final TelescopioRepository repository = new TelescopioRepository();
@@ -77,6 +78,9 @@ public class TelescopiosController {
             }
             return new SimpleStringProperty("Profesional");
         });
+
+        colRelacionFocal.setCellValueFactory(celda ->
+                new SimpleStringProperty("f/" + celda.getValue().calcularRelacionFocal()));
 
         colPrecioFinal.setCellValueFactory(celda ->
                 new SimpleStringProperty(String.format("$%.0f", celda.getValue().calcularPrecioFinal())));
