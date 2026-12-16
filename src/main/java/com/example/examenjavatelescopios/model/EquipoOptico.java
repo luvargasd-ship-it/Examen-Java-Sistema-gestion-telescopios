@@ -1,4 +1,7 @@
 package com.example.examenjavatelescopios.model;
 
-public class EquipoOptico {
+public interface EquipoOptico {
+    double calcularRelacionFocal();
+    double calcularPrecioFinal();
+    String obtenerResumen();
 }
